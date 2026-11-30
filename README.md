@@ -20,15 +20,19 @@ O professor faz de Cliente.
 
 ## O que tem a página
 
-1. **Percurso em 3 passos:** papéis, eventos e Definition of Done, com o que diz o Scrum Guide 2020 e o que muda com agentes de IA.
-2. **Estudos reais:** METR 2025 e DORA 2025, com os números e as limitações.
-3. **Simulação:** 5 decisões de um sprint com um agente, com indicadores de qualidade, velocidade e confiança.
+1. **Percurso em 3 passos:** responsabilidades, eventos e Definition of Done, com o que diz o Scrum Guide 2020 e o que muda com agentes de IA. O Scrum Guide 2020 já não fala em papéis, mas em responsabilidades (*accountabilities*) dentro de uma única Scrum Team.
+2. **Estudos reais:** METR 2025 e DORA 2025, com barras e números animados e as limitações.
+3. **Simulação:** 5 decisões de um sprint com um agente. Não há respostas certas: cada decisão mexe na qualidade, na velocidade e na confiança, e no fim aparece um perfil.
 4. **Quiz "Quem responde?":** 5 situações, com explicação e fonte.
-5. **Construtor de Definition of Done:** escolhes os critérios e copias o resultado.
-6. **Referências:** todas as fontes, com ligação para onde cada uma é usada (`referencias.html`).
+5. **Construtor de Definition of Done:** escolhes os critérios em etiquetas, o texto escreve-se numa janela ao lado e podes copiá-lo.
+6. **Referências:** 9 fontes, com ligação para onde cada uma é usada (`referencias.html`).
 7. **Chatbot BOTSchool.ai:** responde a perguntas sobre o conteúdo da página.
 
-Também tem modo claro e escuro, uma barra de progresso em forma de sprint board, e funciona com teclado e em ecrãs de 375 px.
+O mascote **Prompt**, uma janela de terminal com pernas desenhada em SVG, acompanha a página e reage no quiz e na simulação.
+
+Tem modo claro e escuro, uma barra de progresso em forma de sprint board (em cima no topo da página e na lateral ao descer), pode usar-se com o teclado, adapta-se ao telemóvel e respeita a opção de reduzir movimento do sistema.
+
+O estilo visual é inspirado em [joshwcomeau.com](https://www.joshwcomeau.com/), escrito de raiz: não usa código, letra nem desenhos do original.
 
 ## Como funciona
 
@@ -59,4 +63,4 @@ Depois abre http://localhost:8000. O chatbot não aparece em localhost, porque e
 
 ## Uso de IA
 
-Usámos ferramentas de IA neste projeto, por exemplo o Claude Code na integração do chatbot (PR #6) e para esconder o badge da Netlify (PR #7). A lista completa das ferramentas, e para que foram usadas, está na declaração de uso de IA do relatório final. A equipa responde por todo o conteúdo e código.
+Usámos ferramentas de IA neste projeto, por exemplo o Claude Code na integração do chatbot (PR #6), para esconder o badge da Netlify (PR #7), no redesign atual da página e das referências, incluindo texto reescrito e o mascote (PR #10), na simulação sem certo nem errado (PR #11) e neste README. A lista completa das ferramentas, e para que foram usadas, está na declaração de uso de IA do relatório final. A equipa responde por todo o conteúdo e código.
