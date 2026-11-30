@@ -548,6 +548,25 @@
   header.compacto nav.menu { font-size: .88rem; }
   header.compacto .icone { width: 1.9rem; height: 1.9rem; }
   header.compacto .icone svg { width: 1.05rem; height: 1.05rem; }
+
+  /* T1T-12: na simulação não há certo nem errado. O Prompt "pesa" a decisão e mostra as três métricas */
+  .robo.a7 .corpo { animation: pesar 2.4s ease-in-out both; }
+  .robo.a7 .olhos { animation: olhar-pesar 2.4s ease-in-out both; }
+  .robo.a7 .boca { d: path("M60 90 Q70 90 80 90"); }
+  .robo.a7 .braco-e { animation: prato-e 2.4s ease-in-out both; }
+  .robo.a7 .braco-d { animation: prato-d 2.4s ease-in-out both; }
+  .robo.a7 .linha, .robo.a7 .cur { visibility: hidden; }
+  @keyframes pesar { 0%, 100% { rotate: 0deg; } 25% { rotate: -8deg; } 55% { rotate: 8deg; } 80% { rotate: -3deg; } }
+  @keyframes olhar-pesar { 0%, 100% { translate: 0 0; } 25% { translate: -5px 2px; } 55% { translate: 5px 2px; } }
+  @keyframes prato-e { 0%, 100% { rotate: 0deg; } 25% { rotate: 38deg; } 55% { rotate: 72deg; } }
+  @keyframes prato-d { 0%, 100% { rotate: 0deg; } 25% { rotate: -72deg; } 55% { rotate: -38deg; } }
+  .jogo > .deltas { position: absolute; grid-column: auto; grid-row: auto; top: .4rem; left: 0; right: 0; display: flex; justify-content: center; gap: .25rem; pointer-events: none; }
+  .deltas span { padding: .05rem .4rem; border-radius: 6px; font: 700 .72rem/1.5 var(--font); white-space: nowrap; background: var(--bg); border: 1.5px solid currentColor; animation: etiqueta .5s var(--spring) both; }
+  .deltas .sobe { color: var(--ok); }
+  .deltas .desce { color: var(--no); }
+  .deltas .igual { color: var(--muted); }
+  @keyframes etiqueta { from { opacity: 0; scale: .3; translate: 0 8px; } }
+  @media (min-width: 760px) { .jogo > .deltas { top: calc(50% - 118px); left: .75rem; right: auto; width: 180px; } }
 </style>
 <style>
   /* Esconde o badge 'Powered by Netlify' (pedido do Cliente) */
@@ -752,9 +771,10 @@
   <section class="parte" id="simulacao" aria-labelledby="sim-t">
     <p class="eyebrow">Simulação</p>
     <h2 id="sim-t">Um sprint com um agente</h2>
-    <p>A tua equipa de 4 está num sprint de duas semanas e um agente escreve parte do código. Em cinco momentos, decides o que fazer e vês o efeito na qualidade, na velocidade e na confiança. Os valores são ilustrativos: mostram tendências, não vêm de estudos.</p>
+    <p>A tua equipa de 4 está num sprint de duas semanas e um agente escreve parte do código. Em cinco momentos, decides o que fazer e vês o efeito na qualidade, na velocidade e na confiança. Os valores são ilustrativos: mostram tendências, não vêm de estudos. <strong>Não há respostas certas: cada decisão tem um custo.</strong></p>
     <div class="jogo" id="sim">
       <span class="robo-slot" data-id="robo-sim" data-classe="robo-jogo" data-repouso="a0"></span>
+      <div class="deltas" id="sim-deltas" aria-hidden="true"></div>
       <div class="indicadores" id="sim-ind">
         <div class="ind" data-k="q"><span>Qualidade</span><div class="trilho" role="meter" aria-label="Qualidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div><b>50</b></div>
         <div class="ind" data-k="v"><span>Velocidade</span><div class="trilho" role="meter" aria-label="Velocidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div><b>50</b></div>
@@ -871,7 +891,7 @@
 
 
   // Mascote Prompt: cria os três a partir do template e gere os estados
-  const ESTADOS = { a2: 4000, a3: 2200, a4: 2200, a6: 4000 };
+  const ESTADOS = { a2: 4000, a3: 2200, a4: 2200, a6: 4000, a7: 2400 };
   const tpl = document.getElementById("prompt-tpl");
   document.querySelectorAll(".robo-slot").forEach(slot => {
     const svg = tpl.content.firstElementChild.cloneNode(true);
@@ -903,7 +923,7 @@
   function animar(svg, estado) {
     if (reduzir || !svg) return;
     clearTimeout(svg._volta);
-    svg.classList.remove("a0", "a1", "a2", "a3", "a4", "a6");
+    svg.classList.remove("a0", "a1", "a2", "a3", "a4", "a6", "a7");
     void svg.getBoundingClientRect();
     svg.classList.add(estado);
     svg._volta = setTimeout(() => { svg.classList.remove(estado); svg.classList.add(svg.dataset.repouso); }, ESTADOS[estado]);
@@ -1011,6 +1031,7 @@
       seg.innerHTML = '<button type="button" class="botao" disabled>Continuar →</button>';
       opcoes.querySelectorAll("button").forEach(b => b.addEventListener("click", responder));
       marcar();
+      if (cfg.aoMostrar) cfg.aoMostrar();
       if (!primeiro) animar(robo, "a6");
       primeiro = false;
     }
@@ -1055,7 +1076,7 @@
     function responder(ev) {
       const j = Number(ev.currentTarget.dataset.j);
       const ok = cfg.responder(i, j, opcoes.querySelectorAll("button"), explica);
-      reagir(robo, ok);
+      if (cfg.reacao) animar(robo, cfg.reacao); else reagir(robo, ok);
       const ultimo = i === cfg.itens.length - 1;
       seg.innerHTML = `<button type="button" class="botao">${ultimo ? cfg.fimTexto : "Continuar"} →</button>`;
       seg.querySelector("button").addEventListener("click", () => { i++; ultimo ? fim() : mostrar(); fala.focus(); });
@@ -1066,7 +1087,7 @@
       [fala, opcoes, explica].forEach(z => z.style.minHeight = "0");
       const r = cfg.fim(explica);
       fala.textContent = r.frase;
-      reagir(robo, r.bom);
+      if (cfg.reacao) animar(robo, cfg.reacao); else reagir(robo, r.bom);
       seg.innerHTML = `<button type="button" class="botao">Jogar outra vez</button>`;
       seg.querySelector("button").addEventListener("click", () => { i = 0; cfg.reiniciar(); mostrar(); zonasNormais(); fala.focus(); });
     }
@@ -1160,22 +1181,29 @@
         b.className = ef && ef[k] > 0 ? "sobe" : ef && ef[k] < 0 ? "desce" : "";
       });
     }
+    // uma etiqueta por métrica: a cor mostra a direção, não se a decisão foi boa
+    function etiquetas(ef) {
+      document.getElementById("sim-deltas").innerHTML = ef ? ["q", "v", "c"].map((k, n) =>
+        `<span class="${ef[k] > 0 ? "sobe" : ef[k] < 0 ? "desce" : "igual"}" style="animation-delay:${n * .12}s">${NOMES[k][0]} ${ef[k] > 0 ? "↑" : ef[k] < 0 ? "↓" : "="}${ef[k] ? Math.abs(ef[k]) : ""}</span>`).join("") : "";
+    }
     const aplicar = ef => ["q", "v", "c"].forEach(k => val[k] = Math.max(0, Math.min(100, val[k] + ef[k])));
     criarJogo({
       pref: "sim", robo: "robo-sim", itens: decisoes, fimTexto: "Ver as consequências",
       rotulo: (i, d) => `Decisão ${i + 1} de ${decisoes.length} · ${d.titulo}`,
       reiniciar: () => { val = { q: 50, v: 50, c: 50 }; escolhas = []; pintar(null); },
+      reacao: "a7",
+      aoMostrar: () => etiquetas(null),
       texto: (i, j) => `<strong>${desc(decisoes[i].opcoes[j].ef)}.</strong> ${decisoes[i].opcoes[j].exp}<small>Fonte: ${decisoes[i].fontes}.</small>`,
       // o pior ecrã final possível (com os dois custos escondidos), só para medir
       piorFim: () => `Entregaste um pouco mais devagar, mas a equipa percebe o código e responde por ele.<div class="resumo"><strong>O que só se viu no fim:</strong><ul>${decisoes.flatMap(d => d.opcoes.filter(o => o.adiada)).map(o => `<li>${o.adiada.texto} (${desc(o.adiada.ef, true)})</li>`).join("")}</ul></div>`,
       responder(i, j, botoes, explica) {
         const d = decisoes[i], o = d.opcoes[j];
-        escolhas.push({ d, o }); aplicar(o.ef); pintar(o.ef);
+        escolhas.push({ d, o }); aplicar(o.ef); pintar(o.ef); etiquetas(o.ef);
         botoes.forEach((b, k) => { b.disabled = true; if (k === j) { b.classList.add("escolhida"); b.insertAdjacentHTML("beforeend", '<span class="sr-only"> (a tua escolha)</span>'); } });
         explica.innerHTML = this.texto(i, j);
-        return o.ef.q + o.ef.c > 0;
       },
       fim(explica) {
+        etiquetas(null);
         const adiadas = escolhas.filter(x => x.o.adiada).map(x => x.o.adiada);
         const tot = { q: 0, v: 0, c: 0 };
         adiadas.forEach(a => { aplicar(a.ef); ["q", "v", "c"].forEach(k => tot[k] += a.ef[k]); });
@@ -1187,7 +1215,7 @@
           : ["Equilibrado", "Algumas decisões protegeram a equipa, outras deixaram riscos por resolver."];
         explica.innerHTML = `${frase}` +
           (adiadas.length ? `<div class="resumo"><strong>O que só se viu no fim:</strong><ul>${adiadas.map(a => `<li>${a.texto} (${desc(a.ef, true)})</li>`).join("")}</ul></div>` : `<div class="resumo">Nenhuma decisão deixou custos escondidos para o fim do sprint.</div>`);
-        return { frase: nome, bom: nome === "Sustentável" };
+        return { frase: nome };
       }
     });
   })();
