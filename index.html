@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tema 14: Human-AI teaming no Scrum</title>
+<title>Human AI teaming no Scrum</title>
 <!-- T1T-30: estilo inspirado em joshwcomeau.com, escrito de raiz (sem código, letra nem desenhos do original) -->
 <meta name="description" content="Como mudam os papéis, os eventos e a Definition of Done do Scrum quando agentes de IA escrevem código.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -567,6 +567,8 @@
   .deltas .igual { color: var(--muted); }
   @keyframes etiqueta { from { opacity: 0; scale: .3; translate: 0 8px; } }
   @media (min-width: 760px) { .jogo > .deltas { top: calc(50% - 118px); left: .75rem; right: auto; width: 180px; } }
+  .logo { white-space: nowrap; }
+  @media (max-width: 380px) { header .logo { font-size: 1.05rem; } }
 </style>
 <style>
   /* Esconde o badge 'Powered by Netlify' (pedido do Cliente) */
@@ -576,9 +578,9 @@
 <body>
 
 <header>
-  <a class="logo" href="#topo" aria-label="Tema 14, início">
+  <a class="logo" href="#topo" aria-label="Human AI teaming, início">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="5" fill="currentColor"/><rect x="5" y="11" width="22" height="14" rx="3" fill="#232536"/><rect x="10" y="14" width="3" height="4" rx="1" fill="#7dfcd4"/><rect x="19" y="14" width="3" height="4" rx="1" fill="#7dfcd4"/><path d="M12 21 q4 2.5 8 0" stroke="#7dfcd4" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
-    Tema 14
+    Human AI teaming
   </a>
   <nav class="menu" aria-label="Principal"><a href="#resp">Passos</a><a href="#estudos">Estudos</a><a href="#simulacao">Simulação</a><a href="#quiz">Quiz</a><a href="referencias.html">Referências</a></nav>
   <div class="icones">
@@ -847,7 +849,7 @@
   <svg class="nuvens" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
     <path class="n2" d="M0 100 C140 60 260 70 360 95 C470 50 640 50 740 90 C860 55 1020 55 1110 92 C1220 65 1350 70 1440 95 V130 H0Z"/>
   </svg>
-  Tema 14 · inspirado em joshwcomeau.com
+  Human AI teaming · inspirado em joshwcomeau.com
 </footer>
 
 <template id="prompt-tpl">

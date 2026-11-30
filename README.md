@@ -1,4 +1,4 @@
-# Tema 14 · Human–AI teaming no Scrum
+# Human AI teaming no Scrum
 
 Página web interativa sobre o que muda nas responsabilidades, nos eventos e na Definition of Done do Scrum quando agentes de IA escrevem código. A pergunta central é: **quando um agente de IA escreve o código, quem responde por ele?**
 
